@@ -53,14 +53,92 @@ export const AboutSection = () => {
             </div>
           </Reveal>
 
-          {/* Right Image */}
-          <Reveal delay={150} className="hidden lg:flex justify-center items-center">
-            <img
-              src="/images/office.png"
-              alt="Naresh Kumar Profile"
-              loading="lazy"
-              className="w-72 h-72 sm:w-96 sm:h-96 object-cover rounded-3xl shadow-2xl ring-4 ring-[#bd69f5]/40"
-            />
+          {/* Right Code / Terminal Profile Card */}
+          <Reveal delay={150} className="flex justify-center items-center w-full">
+            <div className="w-full max-w-lg rounded-2xl overflow-hidden bg-gray-950 border border-gray-800 shadow-2xl ring-1 ring-[#bd69f5]/30">
+              {/* Editor Title Bar */}
+              <div className="flex items-center justify-between px-4 py-3 bg-gray-900/90 border-b border-gray-800">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span className="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span className="text-xs font-mono text-gray-400 flex items-center gap-1.5">
+                  <i className="fa-solid fa-code text-[#bd69f5]"></i>
+                  developer.config.js
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#bd69f5]/15 text-[#bd69f5] border border-[#bd69f5]/30">
+                  JS
+                </span>
+              </div>
+
+              {/* Code Body */}
+              <div className="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                <div className="space-y-1.5 text-gray-300">
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">01</span>
+                    <span className="text-[#bd69f5]">const</span>{' '}
+                    <span className="text-sky-400">developer</span>{' '}
+                    <span className="text-gray-400">=</span> {'{'}
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">02</span>
+                    <span className="pl-4 text-emerald-400">name</span>:{' '}
+                    <span className="text-amber-300">"{personalData.name}"</span>,
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">03</span>
+                    <span className="pl-4 text-emerald-400">role</span>:{' '}
+                    <span className="text-amber-300">"{personalData.title}"</span>,
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">04</span>
+                    <span className="pl-4 text-emerald-400">location</span>:{' '}
+                    <span className="text-amber-300">"{personalData.contact.location}"</span>,
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">05</span>
+                    <span className="pl-4 text-emerald-400">coreStack</span>: [
+                    <span className="text-amber-300">"React"</span>,{' '}
+                    <span className="text-amber-300">"Django"</span>,{' '}
+                    <span className="text-amber-300">"PostgreSQL"</span>,{' '}
+                    <span className="text-amber-300">"Tailwind"</span>],
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">06</span>
+                    <span className="pl-4 text-emerald-400">focus</span>: [
+                    <span className="text-amber-300">"REST APIs"</span>,{' '}
+                    <span className="text-amber-300">"RBAC"</span>,{' '}
+                    <span className="text-amber-300">"Scalable UI"</span>],
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">07</span>
+                    <span className="pl-4 text-emerald-400">openToWork</span>:{' '}
+                    <span className="text-[#bd69f5]">true</span>,
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">08</span>
+                    <span className="pl-4 text-emerald-400">buildScalableApps</span>:{' '}
+                    <span className="text-sky-400">()</span>{' '}
+                    <span className="text-[#bd69f5]">=&gt;</span>{' '}
+                    <span className="text-amber-300">"Concept → Production"</span>
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">09</span>
+                    {'}'};
+                  </p>
+                </div>
+              </div>
+
+              {/* Editor Status Bar */}
+              <div className="flex items-center justify-between px-4 py-2.5 bg-gray-900/90 border-t border-gray-800 text-[11px] font-mono text-gray-400">
+                <span className="flex items-center gap-2 text-emerald-400">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Available for Projects
+                </span>
+                <span>{personalData.brandName}</span>
+              </div>
+            </div>
           </Reveal>
         </div>
       </div>
