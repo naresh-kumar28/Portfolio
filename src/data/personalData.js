@@ -8,9 +8,9 @@ export const personalData = {
     "I focus on building secure, production-ready backend systems and ultra-fast React interfaces — keeping the codebase modular, accessible, and easily maintainable."
   ],
   stats: {
-    projects: "5+",
-    endpoints: "200+",
-    models: "18+"
+    projects: "16+",
+    endpoints: "400+",
+    models: "600+"
   },
   contact: {
     email: "nareshkumar282003@gmail.com",
