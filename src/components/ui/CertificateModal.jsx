@@ -76,7 +76,7 @@ export const CertificateModal = ({ certificate, isOpen, onClose }) => {
             )}
           </div>
 
-          {/* 3. Verification Link */}
+          {/* 3. Verification Link
           {certificate.credentialUrl && (
             <div className="pt-4 border-t border-gray-100 dark:border-gray-800">
               <a
@@ -88,7 +88,7 @@ export const CertificateModal = ({ certificate, isOpen, onClose }) => {
                 <i className="fa-solid fa-arrow-up-right-from-square"></i> Verify Official Credential Link
               </a>
             </div>
-          )}
+          )} */}
 
         </div>
       </div>
