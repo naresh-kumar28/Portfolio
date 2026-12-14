@@ -13,7 +13,7 @@ export const personalData = {
     models: "600+"
   },
   contact: {
-    email: "nareshkumar282003@gmail.com",
+    email: "nareshkumarsah780@gmail.com",
     phone: "+91 7070509185",
     whatsappNumber: "917070509185",
     location: "Available Worldwide (Remote)"
