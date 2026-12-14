@@ -2,10 +2,10 @@ export const personalData = {
   name: "Naresh Kumar",
   title: "Full-Stack Python & React Developer",
   brandName: "naresh.dev",
-  tagline: "I build scalable, secure web platforms — from concept to deployment.",
+  tagline: "I build scalable, mobile-first full-stack web applications — from concept to deployment.",
   bio: [
-    "Full-Stack Developer specializing in Python, React, Django REST Framework, and modern web application development. Experienced in OAuth 2.0, RBAC, Razorpay payment integration, PostgreSQL, and scalable component-driven UI.",
-    "I focus on building secure, production-ready backend systems and ultra-fast React interfaces — keeping the codebase modular, accessible, and easily maintainable."
+    "Full-Stack Developer specializing in Python, React, Django REST Framework, and mobile-first web application development. Experienced in OAuth 2.0, RBAC, Razorpay payment integration, PostgreSQL, and scalable component-driven UI.",
+    "I focus on building secure, production-ready backend systems and ultra-fast, responsive web apps — keeping the codebase modular, accessible, and easily maintainable."
   ],
   stats: {
     projects: "16+",

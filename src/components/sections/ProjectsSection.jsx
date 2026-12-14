@@ -6,6 +6,16 @@ import { Reveal } from '../ui/Reveal';
 export const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  const filterTabs = ['All', 'Mobile-First Web Apps', 'Full-Stack Web Apps'];
+
+  const filteredProjects = projectsData.filter((project) => {
+    if (activeFilter === 'All') return true;
+    if (activeFilter === 'Mobile-First Web Apps') return project.appType === 'Mobile-First Web App';
+    if (activeFilter === 'Full-Stack Web Apps') return project.appType === 'Full-Stack Web App';
+    return true;
+  });
 
   const handleQuickView = (project) => {
     setSelectedProject(project);
@@ -20,13 +30,31 @@ export const ProjectsSection = () => {
           Featured <span className="text-[#bd69f5]">Projects</span>
         </h2>
         <p className="text-gray-600 dark:text-gray-400 mt-4 text-base font-medium max-w-2xl mx-auto">
-          A collection of full-stack web applications — from e-commerce platforms to content management systems — built with React, Django REST APIs, and modern frontend design.
+          A collection of full-stack and mobile-first web applications — from SaaS ERP &amp; e-commerce platforms to custom CMS portals — built with React, Django REST APIs, and modern frontend design.
         </p>
+
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
+          {filterTabs.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveFilter(tab)}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+                activeFilter === tab
+                  ? 'bg-[#bd69f5] text-white border-[#bd69f5] shadow-md'
+                  : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-[#bd69f5]/50 hover:text-[#bd69f5]'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
       </Reveal>
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projectsData.map((project, idx) => (
+        {filteredProjects.map((project, idx) => (
           <Reveal key={project.id} delay={(idx % 3) * 100} className="flex">
             <div
               className="w-full group bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-gray-950/50 border border-gray-100 dark:border-gray-800 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
@@ -61,9 +89,17 @@ export const ProjectsSection = () => {
 
               {/* Content */}
               <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-1 group-hover:text-[#bd69f5] transition-colors">
-                  {project.projectName}
-                </h3>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white truncate group-hover:text-[#bd69f5] transition-colors">
+                    {project.projectName}
+                  </h3>
+                  {project.appType === 'Mobile-First Web App' && (
+                    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 px-2 py-0.5 rounded-md">
+                      <i className="fa-solid fa-mobile-screen-button text-[10px]"></i>
+                      Web App
+                    </span>
+                  )}
+                </div>
 
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3 leading-relaxed">
                   {project.projectAbout}

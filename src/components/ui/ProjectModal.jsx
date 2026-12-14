@@ -66,6 +66,11 @@ export const ProjectModal = ({ project, isOpen, onClose }) => {
 
           {/* 2. Technology Badges & Project Name (JUST BELOW THE IMAGE) */}
           <div className="space-y-2 pr-10">
+            {project.appType && (
+              <span className="inline-block text-[11px] font-bold uppercase tracking-wider bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700">
+                {project.appType}
+              </span>
+            )}
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white leading-tight">
               {project.projectName}
             </h2>
