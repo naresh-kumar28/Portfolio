@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { personalData } from '../../data/personalData';
 
 export const Header = () => {
   const { darkMode, toggleDarkMode } = useTheme();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const activeSection = useScrollSpy(['home', 'about', 'project', 'achievements', 'contact'], 120);
 
   const navItems = [
@@ -17,7 +16,6 @@ export const Header = () => {
   ];
 
   const scrollToSection = (id) => {
-    setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -84,12 +82,22 @@ export const Header = () => {
           </button>
         </div>
 
-        {/* Mobile Hamburger Controls */}
-        <div className="flex md:hidden items-center gap-3">
+        {/* Mobile Top Controls (Resume + Theme Toggle; navigation is in MobileBottomNav) */}
+        <div className="flex md:hidden items-center gap-2.5">
+          <a
+            href={personalData.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#bd69f5] text-[#bd69f5] font-bold text-xs hover:bg-[#bd69f5] hover:text-white transition-all"
+          >
+            <i className="fa-solid fa-file-pdf"></i>
+            <span>Resume</span>
+          </a>
+
           <button
             onClick={toggleDarkMode}
             aria-label="Toggle Dark Mode"
-            className="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:text-[#bd69f5]"
+            className="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:text-[#bd69f5] cursor-pointer"
           >
             {darkMode ? (
               <i className="fa-solid fa-sun text-lg text-amber-400"></i>
@@ -97,49 +105,8 @@ export const Header = () => {
               <i className="fa-solid fa-moon text-lg text-gray-700"></i>
             )}
           </button>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className="p-2 rounded-xl text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none"
-          >
-            <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark text-xl' : 'fa-bars text-xl'}`}></i>
-          </button>
         </div>
       </div>
-
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg px-4 pt-2 pb-6 space-y-3 animate-fadeIn">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`block w-full text-left py-2.5 px-4 rounded-xl font-medium transition cursor-pointer ${
-                  isActive
-                    ? 'bg-[#bd69f5]/15 text-[#bd69f5] font-bold'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-[#bd69f5]'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-
-          <a
-            href={personalData.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-[#bd69f5] text-[#bd69f5] font-bold hover:bg-[#bd69f5] hover:text-white transition"
-          >
-            <i className="fa-solid fa-file-pdf"></i>
-            <span>View Resume</span>
-          </a>
-        </div>
-      )}
     </header>
   );
 };

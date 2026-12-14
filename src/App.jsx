@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { SEOHead } from './components/seo/SEOHead';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
@@ -16,7 +17,7 @@ export const App = () => {
     <HelmetProvider>
       <ThemeProvider>
         <SEOHead />
-        <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+        <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300 pb-16 md:pb-0">
           <Header />
           
           <main className="flex-grow space-y-16 md:space-y-24 pb-16">
@@ -41,6 +42,7 @@ export const App = () => {
           </main>
 
           <Footer />
+          <MobileBottomNav />
         </div>
       </ThemeProvider>
     </HelmetProvider>
