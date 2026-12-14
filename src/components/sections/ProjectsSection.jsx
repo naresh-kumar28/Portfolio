@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { projectsData } from '../../data/projectsData';
 import { ProjectModal } from '../ui/ProjectModal';
+import { Reveal } from '../ui/Reveal';
 
 export const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -14,22 +15,22 @@ export const ProjectsSection = () => {
   return (
     <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-gray-200/60 dark:border-gray-800/60 rounded-2xl md:rounded-3xl p-6 sm:p-8 lg:p-12 shadow-xl transition-colors duration-300">
       {/* Header */}
-      <div className="text-center mb-10">
+      <Reveal className="text-center mb-10">
         <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
           Featured <span className="text-[#bd69f5]">Projects</span>
         </h2>
         <p className="text-gray-600 dark:text-gray-400 mt-4 text-base font-medium max-w-2xl mx-auto">
           A collection of full-stack web applications — from e-commerce platforms to content management systems — built with React, Django REST APIs, and modern frontend design.
         </p>
-      </div>
+      </Reveal>
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projectsData.map((project) => (
-          <div
-            key={project.id}
-            className="group bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-gray-950/50 border border-gray-100 dark:border-gray-800 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
-          >
+        {projectsData.map((project, idx) => (
+          <Reveal key={project.id} delay={(idx % 3) * 100} className="flex">
+            <div
+              className="w-full group bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-gray-950/50 border border-gray-100 dark:border-gray-800 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+            >
             <div>
               {/* Image Container */}
               <div className="relative overflow-hidden aspect-video bg-gray-100 dark:bg-gray-800">
@@ -68,12 +69,38 @@ export const ProjectsSection = () => {
                   {project.projectAbout}
                 </p>
 
-                {/* Tech Badge */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="text-xs font-semibold bg-[#bd69f5]/15 text-[#bd69f5] dark:bg-[#bd69f5]/25 px-3 py-1 rounded-full border border-[#bd69f5]/30">
-                    {project.technology}
-                  </span>
-                </div>
+                {/* Tech Badges */}
+                {(() => {
+                  const techList = project.technology
+                    ? project.technology.split(',').map((t) => t.trim()).filter(Boolean)
+                    : [];
+                  if (techList.length === 0) return null;
+                  const visibleTech = techList.slice(0, 4);
+                  const remainingCount = techList.length - visibleTech.length;
+
+                  return (
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {visibleTech.map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="text-xs font-semibold bg-[#bd69f5]/15 text-[#bd69f5] dark:bg-[#bd69f5]/25 px-2.5 py-1 rounded-full border border-[#bd69f5]/30"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {remainingCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => handleQuickView(project)}
+                          className="text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:text-[#bd69f5] dark:hover:text-[#bd69f5] px-2.5 py-1 rounded-full border border-gray-200 dark:border-gray-700 transition-colors cursor-pointer"
+                          title="View all technologies"
+                        >
+                          +{remainingCount} more
+                        </button>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             </div>
 
@@ -103,7 +130,8 @@ export const ProjectsSection = () => {
                 </a>
               )}
             </div>
-          </div>
+            </div>
+          </Reveal>
         ))}
       </div>
 

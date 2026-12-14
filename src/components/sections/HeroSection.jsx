@@ -1,6 +1,7 @@
 import React from 'react';
 import { personalData } from '../../data/personalData';
 import { useTheme } from '../../context/ThemeContext';
+import { Reveal } from '../ui/Reveal';
 
 export const HeroSection = () => {
   const { darkMode } = useTheme();
@@ -22,7 +23,7 @@ export const HeroSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-14 max-w-6xl w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-gray-200/50 dark:border-gray-800/50 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-12 shadow-2xl transition-colors duration-300">
           
           {/* Left Text Column */}
-          <div className="flex flex-col justify-center">
+          <Reveal className="flex flex-col justify-center">
             <h1 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4 md:mb-6">
               Welcome to My <span className="text-[#bd69f5]">Portfolio</span>
             </h1>
@@ -82,10 +83,10 @@ export const HeroSection = () => {
                 <i className="fa-brands fa-instagram text-xl"></i>
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Image Column */}
-          <div className="flex flex-col items-center justify-center">
+          <Reveal delay={150} className="flex flex-col items-center justify-center">
             <img
               src="/images/office.png"
               alt="Naresh Portfolio Showcase"
@@ -123,7 +124,7 @@ export const HeroSection = () => {
                 <i className="fa-brands fa-instagram text-xl"></i>
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

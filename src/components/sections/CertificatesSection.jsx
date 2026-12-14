@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { certificatesData } from '../../data/certificatesData';
 import { CertificateModal } from '../ui/CertificateModal';
+import { Reveal } from '../ui/Reveal';
 
 export const CertificatesSection = () => {
   const [selectedCert, setSelectedCert] = useState(null);
@@ -14,22 +15,22 @@ export const CertificatesSection = () => {
   return (
     <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-gray-200/60 dark:border-gray-800/60 rounded-2xl md:rounded-3xl p-6 sm:p-8 lg:p-12 shadow-xl transition-colors duration-300">
       {/* Header */}
-      <div className="text-center mb-10">
+      <Reveal className="text-center mb-10">
         <h3 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
           Certifications & <span className="text-[#bd69f5]">Credentials</span>
         </h3>
         <p className="text-gray-600 dark:text-gray-400 mt-2 text-base font-medium">
           Verified courses and technical certifications backing up my expertise.
         </p>
-      </div>
+      </Reveal>
 
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {certificatesData.map((cert) => (
-          <div
-            key={cert.id}
-            className="bg-gray-50 dark:bg-gray-800/60 rounded-xl overflow-hidden shadow-md hover:shadow-xl dark:shadow-gray-950/60 border border-gray-200/70 dark:border-gray-700/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group"
-          >
+        {certificatesData.map((cert, idx) => (
+          <Reveal key={cert.id} delay={(idx % 3) * 100} className="flex">
+            <div
+              className="w-full bg-gray-50 dark:bg-gray-800/60 rounded-xl overflow-hidden shadow-md hover:shadow-xl dark:shadow-gray-950/60 border border-gray-200/70 dark:border-gray-700/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group"
+            >
             <div>
               {/* Image Container */}
               <div
@@ -87,7 +88,8 @@ export const CertificatesSection = () => {
                 </a>
               </div>
             )}
-          </div>
+            </div>
+          </Reveal>
         ))}
       </div>
 

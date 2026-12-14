@@ -27,7 +27,7 @@ export const ProjectModal = ({ project, isOpen, onClose }) => {
 
   // Split technology string into array for tag rendering
   const techList = project.technology
-    ? project.technology.split(',').map((t) => t.trim())
+    ? project.technology.split(',').map((t) => t.trim()).filter(Boolean)
     : [];
 
   const modalContent = (

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { personalData } from '../../data/personalData';
+import { Reveal } from '../ui/Reveal';
 
 export const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -48,7 +49,7 @@ export const ContactSection = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         
         {/* Left Info Column */}
-        <div className="space-y-6">
+        <Reveal className="space-y-6">
           <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Let’s <span className="text-[#bd69f5]">Talk</span>
           </h2>
@@ -76,10 +77,10 @@ export const ContactSection = () => {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right Form Column */}
-        <div className="bg-gradient-to-br from-[#bd69f5] to-pink-600 dark:from-gray-800 dark:to-gray-800/80 rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/20 dark:border-gray-700/50">
+        <Reveal delay={150} className="bg-gradient-to-br from-[#bd69f5] to-pink-600 dark:from-gray-800 dark:to-gray-800/80 rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/20 dark:border-gray-700/50">
           
           {submitted ? (
             <div className="bg-white/95 dark:bg-gray-900/95 rounded-2xl p-8 text-center space-y-4 shadow-xl animate-fadeIn">
@@ -184,7 +185,7 @@ export const ContactSection = () => {
             </form>
           )}
 
-        </div>
+        </Reveal>
       </div>
     </div>
   );

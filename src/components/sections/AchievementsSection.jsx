@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { achievementsData } from '../../data/achievementsData';
+import { Reveal } from '../ui/Reveal';
 
 export const AchievementsSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -23,17 +24,17 @@ export const AchievementsSection = () => {
   return (
     <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-gray-200/60 dark:border-gray-800/60 rounded-2xl md:rounded-3xl p-6 sm:p-8 lg:p-12 shadow-xl transition-colors duration-300">
       {/* Heading */}
-      <div className="text-center mb-10">
+      <Reveal className="text-center mb-10">
         <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
           Achievements & <span className="text-[#bd69f5]">Milestones</span>
         </h2>
         <p className="text-gray-600 dark:text-gray-400 mt-2 text-base font-medium">
           Moments that shaped my journey as a developer.
         </p>
-      </div>
+      </Reveal>
 
       {/* Hero Carousel */}
-      <div className="relative w-full h-64 sm:h-80 md:h-[450px] lg:h-[520px] overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl ring-4 ring-white dark:ring-gray-800 bg-gray-900 group">
+      <Reveal delay={100} className="relative w-full h-64 sm:h-80 md:h-[450px] lg:h-[520px] overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl ring-4 ring-white dark:ring-gray-800 bg-gray-900 group">
         {achievementsData.map((item, index) => (
           <div
             key={item.id}
@@ -81,15 +82,15 @@ export const AchievementsSection = () => {
             ></button>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       {/* Active Slide Caption */}
-      <p className="text-center text-gray-600 dark:text-gray-400 text-xs sm:text-base font-medium mt-6 sm:mt-8 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap">
-        <span>🏆</span>
-        <span className="font-semibold text-gray-800 dark:text-gray-200">
-          {achievementsData[activeIndex]?.title}
+      <p className="text-center text-gray-600 dark:text-gray-400 text-xs sm:text-base font-medium mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-gray-800 dark:text-gray-200">
+          <span>🏆</span>
+          <span>{achievementsData[activeIndex]?.title}</span>
         </span>
-        <span className="text-gray-400 dark:text-gray-500">•</span>
+        <span className="hidden sm:inline text-gray-400 dark:text-gray-500">•</span>
         <span className="text-gray-500 dark:text-gray-400">
           {achievementsData[activeIndex]?.subtitle}
         </span>
