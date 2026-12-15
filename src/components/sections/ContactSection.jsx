@@ -27,21 +27,14 @@ export const ContactSection = () => {
       return;
     }
 
+    const text = `Hello 👋%0AName: ${encodeURIComponent(formData.name)}%0AEmail: ${encodeURIComponent(formData.email)}%0AMobile: ${encodeURIComponent(formData.contact || 'Not provided')}%0AMessage: ${encodeURIComponent(formData.message)}`;
+    window.open(`https://wa.me/${personalData.contact.whatsappNumber}?text=${text}`, "_blank", "noopener,noreferrer");
+
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
       setFormData({ name: '', email: '', contact: '', message: '', website: '' });
     }, 5000);
-  };
-
-  const sendWhatsAppDirect = () => {
-    if (!formData.name || !formData.message) {
-      alert("Please fill in your name and message first!");
-      return;
-    }
-
-    const text = `Hello 👋%0AName: ${encodeURIComponent(formData.name)}%0AEmail: ${encodeURIComponent(formData.email)}%0AMobile: ${encodeURIComponent(formData.contact)}%0AMessage: ${encodeURIComponent(formData.message)}`;
-    window.open(`https://wa.me/${personalData.contact.whatsappNumber}?text=${text}`, "_blank");
   };
 
   return (
@@ -233,22 +226,13 @@ export const ContactSection = () => {
                 ></textarea>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <div className="pt-1">
                 <button
                   type="submit"
-                  className="flex-1 flex items-center justify-center gap-2 bg-[#bd69f5] hover:bg-[#a855d8] text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 bg-[#bd69f5] hover:bg-[#a855d8] text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
                 >
                   <i className="fa-solid fa-paper-plane"></i>
                   <span>Send Message</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={sendWhatsAppDirect}
-                  className="flex items-center justify-center gap-2 border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 py-3.5 px-5 rounded-xl font-bold text-sm transition-all cursor-pointer"
-                >
-                  <i className="fa-brands fa-whatsapp text-base"></i>
-                  <span>WhatsApp</span>
                 </button>
               </div>
             </form>
