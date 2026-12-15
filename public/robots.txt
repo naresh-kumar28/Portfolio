@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://naresh-dev.vercel.app/sitemap.xml
+Sitemap: https://www.nareshdev.in/sitemap.xml

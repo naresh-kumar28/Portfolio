@@ -6,8 +6,8 @@ export const SEOHead = ({ title, description, keywords, image, canonicalUrl }) =
   const siteTitle = title || `${personalData.name} — ${personalData.title} | Portfolio`;
   const siteDesc = description || personalData.bio[0];
   const siteKeywords = keywords || "Naresh Dev, Naresh Kumar, Python Developer, Django Developer, React Developer, Full Stack Engineer, REST API, Portfolio";
-  const siteImage = image || "https://naresh-dev.vercel.app/images/og-banner.png";
-  const url = canonicalUrl || "https://naresh-dev.vercel.app";
+  const siteImage = image || "https://www.nareshdev.in/images/og-banner.png";
+  const url = canonicalUrl || "https://www.nareshdev.in";
 
   const personSchema = {
     "@context": "https://schema.org",
