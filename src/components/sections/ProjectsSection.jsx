@@ -96,7 +96,7 @@ export const ProjectsSection = () => {
                   {project.appType === 'Mobile-First Web App' && (
                     <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 px-2 py-0.5 rounded-md">
                       <i className="fa-solid fa-mobile-screen-button text-[10px]"></i>
-                      Web App
+                      App
                     </span>
                   )}
                 </div>
