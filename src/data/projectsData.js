@@ -187,16 +187,16 @@ export const projectsData = [
   //   createdAt: "2026-09-12"
   // },
 
-  {
-    id: 17,
-    projectName: "DR Mitra",
-    appType: "Full-Stack Web App",
-    projectAbout: "A full-stack healthcare and diagnostic services platform that enables users to discover verified doctors and pathology labs, book appointments and lab tests, order medicines online, and manage digital health records and reports through a fast, responsive web experience with role-based dashboards and secure online payments.",
-    technology: "Next.js, React, TypeScript, Tailwind CSS, Redux Toolkit, Zustand, Python, Django, Django REST Framework, JWT Authentication, Celery, Redis, PostgreSQL/SQLite, Razorpay, ImageKit",
-    imageUrl: "/images/drmitra.png",
-    projectUrl: "https://www.drmitra.in/",
-    githubUrl: "",
-    createdAt: "2026-11-12"
-  },
+  // {
+  //   id: 17,
+  //   projectName: "DR Mitra",
+  //   appType: "Full-Stack Web App",
+  //   projectAbout: "A full-stack healthcare and diagnostic services platform that enables users to discover verified doctors and pathology labs, book appointments and lab tests, order medicines online, and manage digital health records and reports through a fast, responsive web experience with role-based dashboards and secure online payments.",
+  //   technology: "Next.js, React, TypeScript, Tailwind CSS, Redux Toolkit, Zustand, Python, Django, Django REST Framework, JWT Authentication, Celery, Redis, PostgreSQL/SQLite, Razorpay, ImageKit",
+  //   imageUrl: "/images/drmitra.png",
+  //   projectUrl: "https://www.drmitra.in/",
+  //   githubUrl: "",
+  //   createdAt: "2026-11-12"
+  // },
 
 ];
