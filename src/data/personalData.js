@@ -4,9 +4,11 @@ export const personalData = {
   brandName: "naresh.dev",
   tagline: "I build scalable, mobile-first full-stack web applications — from concept to deployment.",
   bio: [
-    "Full-Stack Developer specializing in Python, React, Django REST Framework, and mobile-first web application development. Experienced in OAuth 2.0, RBAC, Razorpay payment integration, PostgreSQL, and scalable component-driven UI.",
-    "I focus on building secure, production-ready backend systems and ultra-fast, responsive web apps — keeping the codebase modular, accessible, and easily maintainable."
+    "Hi, I'm Naresh Kumar, a Full-Stack Python, Django & React Developer and BCA student (2024–2027) at Vidya Vihar Institute of Technology (VVIT) in Purnia (Purnea), Bihar, India. I specialize in Python, Django REST Framework (DRF), MySQL, PostgreSQL, React.js, and mobile-first web application development.",
+    "I am also working as a Full Stack Developer Intern at CRMS TECH, contributing to scalable SaaS platforms, OAuth 2.0, RBAC, and Razorpay integrations — building secure, production-ready backend systems and fast, maintainable interfaces."
   ],
+  education: "BCA (2024–2027) — Vidya Vihar Institute of Technology (VVIT), Purnia, Bihar",
+  experience: "Full Stack Developer Intern — CRMS TECH",
   stats: {
     projects: "16+",
     endpoints: "400+",
@@ -16,7 +18,7 @@ export const personalData = {
     email: "nareshkumarsah780@gmail.com",
     phone: "+91 7070509185",
     whatsappNumber: "917070509185",
-    location: "Available Worldwide (Remote)"
+    location: "Purnia (Purnea), Bihar, India • Remote"
   },
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/naresh-kumar28/",

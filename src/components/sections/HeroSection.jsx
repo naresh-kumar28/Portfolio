@@ -29,7 +29,7 @@ export const HeroSection = () => {
             </h1>
 
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 mb-3 md:mb-4 leading-relaxed">
-              I'm <span className="font-bold text-gray-900 dark:text-white">{personalData.name}</span>, a {personalData.title}. I build scalable, secure web platforms — from concept to deployment.
+              I'm <span className="font-bold text-gray-900 dark:text-white">{personalData.name}</span>, a {personalData.title} from <span className="font-semibold text-gray-900 dark:text-white">Purnia, Bihar</span>. I build scalable, secure web platforms — from concept to deployment.
             </p>
 
             <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-6 md:mb-8">
@@ -89,8 +89,9 @@ export const HeroSection = () => {
           <Reveal delay={150} className="flex flex-col items-center justify-center">
             <img
               src="/images/office.png"
-              alt="Naresh Portfolio Showcase"
-              loading="lazy"
+              alt="Naresh Kumar — Full-Stack Developer"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-56 sm:h-64 md:h-72 lg:h-96 object-cover rounded-xl md:rounded-2xl shadow-xl ring-4 ring-white dark:ring-gray-800"
             />
 

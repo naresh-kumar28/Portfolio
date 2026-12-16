@@ -93,11 +93,21 @@ export const AboutSection = () => {
                   </p>
                   <p>
                     <span className="text-gray-600 select-none mr-4">04</span>
-                    <span className="pl-4 text-emerald-400">location</span>:{' '}
-                    <span className="text-amber-300">"{personalData.contact.location}"</span>,
+                    <span className="pl-4 text-emerald-400">education</span>:{' '}
+                    <span className="text-amber-300">"BCA @ VVIT, Purnia (2024–27)"</span>,
                   </p>
                   <p>
                     <span className="text-gray-600 select-none mr-4">05</span>
+                    <span className="pl-4 text-emerald-400">experience</span>:{' '}
+                    <span className="text-amber-300">"Intern @ CRMS TECH"</span>,
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">06</span>
+                    <span className="pl-4 text-emerald-400">location</span>:{' '}
+                    <span className="text-amber-300">"Purnia, Bihar, India"</span>,
+                  </p>
+                  <p>
+                    <span className="text-gray-600 select-none mr-4">07</span>
                     <span className="pl-4 text-emerald-400">coreStack</span>: [
                     <span className="text-amber-300">"React"</span>,{' '}
                     <span className="text-amber-300">"Django"</span>,{' '}
@@ -105,26 +115,19 @@ export const AboutSection = () => {
                     <span className="text-amber-300">"Tailwind"</span>],
                   </p>
                   <p>
-                    <span className="text-gray-600 select-none mr-4">06</span>
-                    <span className="pl-4 text-emerald-400">focus</span>: [
-                    <span className="text-amber-300">"REST APIs"</span>,{' '}
-                    <span className="text-amber-300">"RBAC"</span>,{' '}
-                    <span className="text-amber-300">"Scalable UI"</span>],
-                  </p>
-                  <p>
-                    <span className="text-gray-600 select-none mr-4">07</span>
+                    <span className="text-gray-600 select-none mr-4">08</span>
                     <span className="pl-4 text-emerald-400">openToWork</span>:{' '}
                     <span className="text-[#bd69f5]">true</span>,
                   </p>
                   <p>
-                    <span className="text-gray-600 select-none mr-4">08</span>
+                    <span className="text-gray-600 select-none mr-4">09</span>
                     <span className="pl-4 text-emerald-400">buildScalableApps</span>:{' '}
                     <span className="text-sky-400">()</span>{' '}
                     <span className="text-[#bd69f5]">=&gt;</span>{' '}
                     <span className="text-amber-300">"Concept → Production"</span>
                   </p>
                   <p>
-                    <span className="text-gray-600 select-none mr-4">09</span>
+                    <span className="text-gray-600 select-none mr-4">10</span>
                     {'}'};
                   </p>
                 </div>
