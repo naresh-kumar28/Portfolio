@@ -183,7 +183,7 @@ export const projectsData = [
     technology: "React, Vite, Tailwind CSS, Recharts, Axios, Django, Django REST Framework, SimpleJWT, PostgreSQL (Neon), Google OAuth, Vercel",
     imageUrl: "/images/expense_tracker.png",
     projectUrl: "https://trackexpenses.nareshdev.in/",
-    githubUrl: "",
+    githubUrl: "https://github.com/naresh-kumar28/expense_tracking",
     createdAt: "2026-09-12"
   },
 
