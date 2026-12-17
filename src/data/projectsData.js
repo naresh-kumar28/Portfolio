@@ -176,16 +176,16 @@ export const projectsData = [
   //   createdAt: "2026-09-12"
   // },
 
-  // {
-  //   id: 16,
-  //   projectName: "Expense Tracking",
-  //   projectAbout: "",
-  //   technology: "",
-  //   imageUrl: "/images/comcare.png",
-  //   projectUrl: "",
-  //   githubUrl: "",
-  //   createdAt: "2026-09-12"
-  // },
+  {
+    id: 16,
+    projectName: "Expense Tracking",
+    projectAbout: "A full-stack personal expense tracking web application that helps users manage daily expenses, organize spending by custom categories, filter transactions by date or search terms, and visualize monthly analytics through an interactive dashboard with category breakdowns. Includes secure JWT authentication, email OTP verification, password reset flows, and Google OAuth sign-in.",
+    technology: "React, Vite, Tailwind CSS, Recharts, Axios, Django, Django REST Framework, SimpleJWT, PostgreSQL (Neon), Google OAuth, Vercel",
+    imageUrl: "/images/expense_tracker.png",
+    projectUrl: "https://trackexpenses.nareshdev.in/",
+    githubUrl: "",
+    createdAt: "2026-09-12"
+  },
 
   // {
   //   id: 17,
